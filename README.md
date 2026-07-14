@@ -294,7 +294,7 @@ Apple
 B.Tech – Computer Science & Engineering (AI)  
 Vishwakarma Institute of Information Technology (VIIT), Pune
 
-GitHub: https://github.com/<your-username>
+GitHub: [https://github.com/<your-username>](https://github.com/nitinpanzade13/AI-Voice-Shopping-Assistant.git)
 
 ---
 
