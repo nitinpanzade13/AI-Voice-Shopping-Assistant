@@ -94,9 +94,25 @@ voice-shopping-assistant/
 ├── backend/
 │   ├── app/
 │   │   ├── models/
+│   │   │   ├── shopping_item.py
+│   │   │   └── shopping_history.py
+│   │   │
 │   │   ├── routers/
+│   │   │   ├── shopping.py
+│   │   │   ├── voice.py
+│   │   │   ├── recommendation.py
+│   │   │   └── history.py
+│   │   │
 │   │   ├── schemas/
+│   │   │   ├── shopping.py
+│   │   │   └── voice.py
+│   │   │
 │   │   ├── services/
+│   │   │   ├── speech_parser.py
+│   │   │   ├── gemini_parser.py
+│   │   │   ├── categorizer.py
+│   │   │   └── recommendation_engine.py
+│   │   │
 │   │   ├── database.py
 │   │   └── main.py
 │   │
@@ -106,12 +122,18 @@ voice-shopping-assistant/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
+│   │   │   ├── ShoppingList.jsx
+│   │   │   ├── VoiceInput.jsx
+│   │   │   ├── Recommendations.jsx
+│   │   │   └── CommandHistory.jsx
+│   │   │
 │   │   ├── services/
+│   │   │   └── api.js
+│   │   │
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
 ---
