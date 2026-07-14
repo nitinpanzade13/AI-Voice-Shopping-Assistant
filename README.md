@@ -1,243 +1,29 @@
-🛒 Voice Shopping Assistant
+# 🛒 AI Voice Shopping Assistant
 
-An AI-powered shopping assistant that allows users to manage their shopping list using voice commands and natural language processing. The application uses Gemini AI to understand user commands, supports multi-item additions/removals, provides shopping recommendations, and offers an interactive React frontend.
+An AI-powered shopping assistant that enables users to manage shopping lists using voice commands and natural language. The application leverages Google Gemini AI for intelligent command understanding, FastAPI for backend services, and React for an interactive frontend experience.
 
-🚀 Features
-🎤 Voice Command Support
-Add items using voice
-Remove items using voice
-Browser Speech Recognition API
+---
 
-Examples:
+## 🚀 Features
 
-Add milk
-Add 2 bottles of milk
-Remove bread
+### 🎤 Voice Command Support
+- Add items using voice commands
+- Remove items using voice commands
+- Multi-item command processing
+- Browser Speech Recognition API integration
+
+### 🤖 Gemini AI Integration
+Supports natural language commands such as:
+
+```text
 Add milk, bread and 2 apples
+Add two bottles of milk and one bread
 Remove milk and bread
-🤖 Gemini AI Integration
+```
 
-Uses Google's Gemini API for Natural Language Understanding.
+Gemini converts commands into structured JSON:
 
-Examples:
-
-Please add two bottles of milk and one bread
-I need apples and bananas
-Can you remove milk from my shopping list?
-
-Gemini converts commands into structured JSON.
-
-Example:
-
-{
-  "action": "add",
-  "items": [
-    {
-      "name": "milk",
-      "quantity": 2
-    },
-    {
-      "name": "bread",
-      "quantity": 1
-    }
-  ]
-}
-📋 Shopping List Management
-Add items
-Delete items
-Store quantity
-Automatic category assignment
-
-Categories:
-
-Dairy
-Fruits
-Bakery
-Snacks
-Groceries
-📜 Command History
-
-Tracks all voice commands.
-
-Example:
-
-Add milk
-Add bread
-Remove milk
-
-Stored in SQLite database.
-
-💡 Recommendation Engine
-
-Provides recommendations based on shopping history.
-
-Example:
-
-Shopping History:
-milk
-milk
-bread
-milk
-
-Recommendations:
-
-milk
-bread
-🎨 Modern UI
-
-Built with:
-
-React
-Vite
-Tailwind CSS
-Framer Motion
-
-Features:
-
-Smooth animations
-Responsive design
-Real-time updates
-Interactive voice controls
-🏗️ Tech Stack
-Frontend
-React
-Vite
-Axios
-Tailwind CSS
-Framer Motion
-Web Speech API
-Backend
-FastAPI
-SQLAlchemy
-Pydantic
-SQLite
-AI
-Google Gemini AI
-📂 Project Structure
-voice-shopping-assistant/
-│
-├── backend/
-│   ├── app/
-│   │   ├── models/
-│   │   │   ├── shopping_item.py
-│   │   │   └── shopping_history.py
-│   │   │
-│   │   ├── routers/
-│   │   │   ├── shopping.py
-│   │   │   ├── voice.py
-│   │   │   ├── recommendation.py
-│   │   │   └── history.py
-│   │   │
-│   │   ├── schemas/
-│   │   │   ├── shopping.py
-│   │   │   └── voice.py
-│   │   │
-│   │   ├── services/
-│   │   │   ├── speech_parser.py
-│   │   │   ├── gemini_parser.py
-│   │   │   ├── categorizer.py
-│   │   │   └── recommendation_engine.py
-│   │   │
-│   │   ├── database.py
-│   │   └── main.py
-│   │
-│   ├── requirements.txt
-│   └── .env
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── ShoppingList.jsx
-│   │   │   ├── VoiceInput.jsx
-│   │   │   ├── Recommendations.jsx
-│   │   │   └── CommandHistory.jsx
-│   │   │
-│   │   ├── services/
-│   │   │   └── api.js
-│   │   │
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│
-└── README.md
-⚙️ Installation
-Clone Repository
-git clone <your-repository-url>
-cd voice-shopping-assistant
-Backend Setup
-Create Virtual Environment
-python -m venv venv
-Activate
-
-Windows:
-
-venv\Scripts\activate
-
-Linux/Mac:
-
-source venv/bin/activate
-Install Dependencies
-pip install -r requirements.txt
-Gemini API Setup
-
-Create .env
-
-GEMINI_API_KEY=your_gemini_api_key_here
-
-Get API Key from:
-
-Google AI Studio
-
-Run Backend
-uvicorn app.main:app --reload
-
-Backend URL:
-
-http://127.0.0.1:8000
-
-Swagger Docs:
-
-http://127.0.0.1:8000/docs
-Frontend Setup
-
-Navigate to frontend:
-
-cd frontend
-
-Install dependencies:
-
-npm install
-
-Run:
-
-npm run dev
-
-Frontend URL:
-
-http://localhost:5173
-API Endpoints
-Shopping Items
-Get Items
-GET /api/items
-Add Item
-POST /api/items
-Delete Item
-DELETE /api/items/{id}
-Voice Commands
-POST /api/voice
-
-Request:
-
-{
-  "text": "Add milk, bread and 2 apples"
-}
-Recommendations
-GET /api/recommendations
-History
-GET /api/history
-Sample Workflow
-Voice Input
-Add milk, bread and 2 apples
-Gemini Output
+```json
 {
   "action": "add",
   "items": [
@@ -255,31 +41,241 @@ Gemini Output
     }
   ]
 }
-Database
+```
+
+### 📋 Shopping List Management
+- Add shopping items
+- Delete shopping items
+- Quantity tracking
+- Automatic category assignment
+
+### 📜 Shopping History
+- Stores all add/remove actions
+- Maintains purchase history
+- Used for recommendation generation
+
+### 💡 Recommendation Engine
+Generates recommendations based on previous shopping behavior using purchase frequency analysis.
+
+### 🎨 Modern Responsive UI
+- React + Vite
+- Tailwind CSS
+- Framer Motion animations
+- Real-time updates
+
+---
+
+## 🏗️ Tech Stack
+
+### Frontend
+- React
+- Vite
+- Axios
+- Tailwind CSS
+- Framer Motion
+- Web Speech API
+
+### Backend
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- SQLite
+
+### AI
+- Google Gemini AI
+
+---
+
+## 📂 Project Structure
+
+```text
+voice-shopping-assistant/
+│
+├── backend/
+│   ├── app/
+│   │   ├── models/
+│   │   ├── routers/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── database.py
+│   │   └── main.py
+│   │
+│   ├── requirements.txt
+│   └── .env
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│
+├── README.md
+└── .gitignore
+```
+
+---
+
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/<your-username>/voice-shopping-assistant.git
+cd voice-shopping-assistant
+```
+
+### Backend Setup
+
+```bash
+python -m venv venv
+```
+
+Activate virtual environment:
+
+Windows
+
+```bash
+venv\Scripts\activate
+```
+
+Linux / Mac
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create `.env` file:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Run backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger Documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|----------|------------|-------------|
+| GET | `/api/items` | Get shopping items |
+| POST | `/api/items` | Add item |
+| DELETE | `/api/items/{id}` | Delete item |
+| POST | `/api/voice` | Process voice command |
+| GET | `/api/recommendations` | Get recommendations |
+| GET | `/api/history` | Get command history |
+
+---
+
+## 📈 Sample Workflow
+
+### Voice Input
+
+```text
+Add milk, bread and 2 apples
+```
+
+### Gemini Processing
+
+```json
+{
+  "action": "add",
+  "items": [
+    {
+      "name": "milk",
+      "quantity": 1
+    },
+    {
+      "name": "bread",
+      "quantity": 1
+    },
+    {
+      "name": "apple",
+      "quantity": 2
+    }
+  ]
+}
+```
+
+### Shopping List Updated
+
+```text
 Milk x1
 Bread x1
 Apple x2
-Recommendation Engine
+```
+
+### Recommendations
+
+```text
 Milk
 Bread
 Apple
-Future Enhancements
-🌍 Multi-language support (Hindi, Marathi)
-📊 Analytics Dashboard
-☁️ Cloud Deployment (Render + Vercel)
-🔔 Smart Shopping Reminders
-🧠 Personalized Recommendations
-📱 Mobile Responsive Design
-🛒 E-commerce Integration
-Author
+```
 
-Nitin Balwant Panzade
+---
 
-B.Tech CSE (AI)
+## 🔮 Future Enhancements
+
+- Multi-language support (Hindi, Marathi)
+- Analytics Dashboard
+- Smart Shopping Reminders
+- Personalized Recommendations
+- Cloud Deployment (Render + Vercel)
+- E-commerce Integration
+
+---
+
+## 👨‍💻 Author
+
+**Nitin Balwant Panzade**
+
+B.Tech – Computer Science & Engineering (AI)  
 Vishwakarma Institute of Information Technology (VIIT), Pune
 
-GitHub: Add your GitHub profile link here.
+GitHub: https://github.com/<your-username>
 
-License
+---
+
+## 📄 License
 
 This project is developed for educational, learning, and placement purposes.
